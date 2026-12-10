@@ -9,6 +9,9 @@ final class BookmarkStore {
     private let key = "bookmarks.v1"
 
     init() {
+        if ProcessInfo.processInfo.arguments.contains("-resetBookmarks") {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
         if let data = UserDefaults.standard.data(forKey: key),
            let saved = try? JSONDecoder.feed.decode([NewsItem].self, from: data) {
             items = saved

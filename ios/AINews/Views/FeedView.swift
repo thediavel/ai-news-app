@@ -65,6 +65,7 @@ struct FeedView: View {
         } label: {
             Label(category ?? "All", systemImage: "line.3.horizontal.decrease.circle")
         }
+        .accessibilityIdentifier("categoryMenu")
     }
 
     @ViewBuilder private var positionLabel: some View {

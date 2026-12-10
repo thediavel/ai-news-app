@@ -25,3 +25,24 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.ainews
         GENERATE_INFOPLIST_FILE: NO
+  AINewsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: AINewsUITests
+    dependencies:
+      - target: AINews
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ainews.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AINews
+schemes:
+  AINews:
+    build:
+      targets:
+        AINews: all
+        AINewsUITests: [test]
+    test:
+      targets:
+        - AINewsUITests

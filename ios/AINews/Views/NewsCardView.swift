@@ -92,6 +92,7 @@ struct NewsCardView: View {
                 Image(systemName: bookmarks.contains(item) ? "bookmark.fill" : "bookmark")
             }
             .accessibilityLabel(bookmarks.contains(item) ? "Remove bookmark" : "Bookmark")
+            .accessibilityIdentifier("bookmarkButton")
 
             ShareLink(item: item.url, subject: Text(item.title), message: Text(item.summary)) {
                 Image(systemName: "square.and.arrow.up")

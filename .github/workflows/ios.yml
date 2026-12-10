@@ -1,0 +1,90 @@
+# Builds the iOS app, runs the UI tests in the simulator and captures screenshots.
+# Screenshots are uploaded as an artifact and pushed to the `screenshots` branch.
+name: iOS build
+
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use today's published feed as the bundled sample
+        run: |
+          git fetch origin gh-pages --depth=1 && \
+            git show origin/gh-pages:latest.json > ios/AINews/Resources/SampleFeed.json || true
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys, re
+          devs = json.load(sys.stdin)["devices"]
+          best = None
+          for runtime, items in devs.items():
+              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not m:
+                  continue
+              ver = (int(m.group(1)), int(m.group(2)))
+              for d in items:
+                  if re.fullmatch(r"iPhone \d+( Pro)?", d["name"]) and (best is None or ver > best[0]):
+                      best = (ver, d["udid"], d["name"])
+          print(best[1]); print(best, file=sys.stderr)
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run UI tests
+        working-directory: ios
+        env:
+          TEST_RUNNER_SCREENSHOT_DIR: ${{ github.workspace }}/screenshots
+        run: |
+          mkdir -p "$TEST_RUNNER_SCREENSHOT_DIR"
+          set -o pipefail
+          xcodebuild test \
+            -project AINews.xcodeproj -scheme AINews \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath ../TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee ../xcodebuild.log | grep -E "error:|warning: .*\.swift|Test Case|\*\* (BUILD|TEST)" || true
+          exit ${PIPESTATUS[0]}
+
+      - name: Show compiler errors
+        if: failure()
+        run: grep -E "error:" xcodebuild.log | sort -u | head -50 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            screenshots
+            xcodebuild.log
+          if-no-files-found: ignore
+
+      - name: Publish screenshots to the screenshots branch
+        if: success()
+        run: |
+          cd screenshots
+          git init -q -b screenshots
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit -q -m "Simulator screenshots from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" screenshots
