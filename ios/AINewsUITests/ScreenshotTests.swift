@@ -15,42 +15,42 @@ final class ScreenshotTests: XCTestCase {
 
     func testCaptureMainScreens() {
         let bookmark = app.buttons["bookmarkButton"]
-        XCTAssertTrue(bookmark.waitForExistence(timeout: 20), "feed never loaded")
+        XCTAssertTrue(bookmark.firstMatch.waitForExistence(timeout: 20), "feed never loaded")
         sleep(3) // let the hero image load
         snap("01-feed-card")
 
-        tapVisible(bookmark)
+        tapVisible("bookmarkButton")
         app.swipeUp()
         sleep(2)
         snap("02-next-card")
-        tapVisible(bookmark)
+        tapVisible("bookmarkButton")
         app.swipeUp()
         sleep(1)
-        tapVisible(bookmark)
+        tapVisible("bookmarkButton")
 
-        app.buttons["categoryMenu"].tap()
+        app.buttons["categoryMenu"].firstMatch.tap()
         sleep(1)
         snap("03-category-menu")
-        let category = app.buttons["Models & Research"]
+        let category = app.buttons["Models & Research"].firstMatch
         if category.waitForExistence(timeout: 3) {
             category.tap()
             sleep(2)
             snap("04-filtered-feed")
         }
 
-        app.tabBars.buttons["Saved"].tap()
+        app.tabBars.buttons["Saved"].firstMatch.tap()
         sleep(1)
         snap("05-saved-tab")
     }
 
     /// Cards are pages in a lazy stack, so neighbours exist off-screen too.
-    private func tapVisible(_ query: XCUIElement) {
-        let matches = app.buttons.matching(identifier: query.identifier)
+    private func tapVisible(_ identifier: String) {
+        let matches = app.buttons.matching(identifier: identifier)
         for i in 0..<matches.count where matches.element(boundBy: i).isHittable {
             matches.element(boundBy: i).tap()
             return
         }
-        XCTFail("no visible \(query.identifier)")
+        XCTFail("no visible \(identifier)")
     }
 
     private func snap(_ name: String) {

@@ -63,8 +63,9 @@ jobs:
             -project AINews.xcodeproj -scheme AINews \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath ../TestResults.xcresult \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee ../xcodebuild.log | grep -E "error:|warning: .*\.swift|Test Case|\*\* (BUILD|TEST)" || true
-          exit ${PIPESTATUS[0]}
+            CODE_SIGNING_ALLOWED=NO > ../xcodebuild.log 2>&1 && status=0 || status=$?
+          grep -E "error:|warning: .*\.swift|Test Case|\*\* (BUILD|TEST)" ../xcodebuild.log || true
+          exit $status
 
       - name: Show compiler errors
         if: failure()
@@ -80,7 +81,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publish screenshots to the screenshots branch
-        if: success()
+        if: always() && hashFiles('screenshots/*.png') != ''
         run: |
           cd screenshots
           git init -q -b screenshots
