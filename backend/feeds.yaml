@@ -56,13 +56,46 @@ rss:
     weight: 0.8
     ai_only: true
   - name: r/MachineLearning
-    url: https://www.reddit.com/r/MachineLearning/top/.rss?t=day
+    url: https://old.reddit.com/r/MachineLearning/top/.rss?t=day
     weight: 0.7
     ai_only: true
+
+  - name: ZDNet AI
+    url: https://www.zdnet.com/topic/artificial-intelligence/rss.xml
+    weight: 0.9
+    ai_only: true
+  - name: The Register AI
+    url: https://www.theregister.com/software/ai_ml/headlines.atom
+    weight: 0.9
+    ai_only: true
+  - name: SiliconANGLE AI
+    url: https://siliconangle.com/category/ai/feed/
+    weight: 0.9
+    ai_only: true
+  - name: AI News
+    url: https://www.artificialintelligence-news.com/feed/
+    weight: 0.8
+    ai_only: true
+  - name: Engadget
+    url: https://www.engadget.com/rss.xml
+    weight: 0.9
+    ai_only: false
+  - name: Microsoft AI Blog
+    url: https://blogs.microsoft.com/ai/feed/
+    weight: 1.1
+    ai_only: true
+  - name: AWS Machine Learning Blog
+    url: https://aws.amazon.com/blogs/machine-learning/feed/
+    weight: 0.8
+    ai_only: true
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+    weight: 1.0
+    ai_only: false
 
 # Hacker News via the free Algolia search API. Points/comments feed the ranking.
 hackernews:
   enabled: true
-  queries: ["AI", "LLM", "OpenAI", "Anthropic", "Claude", "Gemini", "machine learning"]
-  min_points: 30
+  queries: ["AI", "LLM", "OpenAI", "Anthropic", "Claude", "Gemini", "machine learning", "agents", "Nvidia", "model"]
+  min_points: 20
   weight: 1.0

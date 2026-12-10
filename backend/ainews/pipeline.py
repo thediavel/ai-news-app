@@ -118,7 +118,7 @@ def main() -> None:
     p.add_argument("--config", type=Path, default=HERE / "feeds.yaml")
     p.add_argument("--out", type=Path, default=HERE.parent / "public")
     p.add_argument("--fixtures", type=Path, help="read saved feeds instead of fetching")
-    p.add_argument("--lookback-hours", type=int, default=36)
+    p.add_argument("--lookback-hours", type=int, default=48)
     p.add_argument("--no-ai", action="store_true", help="skip the Claude stage")
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
