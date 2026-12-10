@@ -1,0 +1,68 @@
+# Curated sources for the daily AI news digest. All free, no API keys.
+# weight: how much we trust/prefer the source (0.5 - 1.5). ai_only: true if the
+# feed is already AI-focused (skip the keyword filter for it).
+
+rss:
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    weight: 1.2
+    ai_only: true
+  - name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    weight: 1.2
+    ai_only: true
+  - name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/feed/
+    weight: 1.0
+    ai_only: true
+  - name: MIT Technology Review AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    weight: 1.3
+    ai_only: true
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/technology-lab
+    weight: 1.0
+    ai_only: false
+  - name: Wired AI
+    url: https://www.wired.com/feed/tag/ai/latest/rss
+    weight: 1.1
+    ai_only: true
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    weight: 1.4
+    ai_only: true
+  - name: Google AI Blog
+    url: https://blog.google/technology/ai/rss/
+    weight: 1.3
+    ai_only: true
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    weight: 1.3
+    ai_only: true
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    weight: 1.1
+    ai_only: true
+  - name: NVIDIA AI Blog
+    url: https://blogs.nvidia.com/feed/
+    weight: 0.9
+    ai_only: false
+  - name: The Decoder
+    url: https://the-decoder.com/feed/
+    weight: 1.0
+    ai_only: true
+  - name: MarkTechPost
+    url: https://www.marktechpost.com/feed/
+    weight: 0.8
+    ai_only: true
+  - name: r/MachineLearning
+    url: https://www.reddit.com/r/MachineLearning/top/.rss?t=day
+    weight: 0.7
+    ai_only: true
+
+# Hacker News via the free Algolia search API. Points/comments feed the ranking.
+hackernews:
+  enabled: true
+  queries: ["AI", "LLM", "OpenAI", "Anthropic", "Claude", "Gemini", "machine learning"]
+  min_points: 30
+  weight: 1.0

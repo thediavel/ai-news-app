@@ -1,0 +1,54 @@
+# Builds the daily top-100 feed and publishes it as static JSON on GitHub Pages.
+# Free on public repos. Set the ANTHROPIC_API_KEY repo secret to enable the
+# Claude ranking/summaries stage; without it the feed uses heuristic ranking.
+name: Daily AI digest
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 00:30 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore previously published days
+        run: |
+          git fetch origin gh-pages --depth=1 || true
+          mkdir -p public
+          git archive origin/gh-pages 2>/dev/null | tar -x -C public || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install
+        run: pip install -r backend/requirements.txt
+
+      - name: Test
+        working-directory: backend
+        run: python -m pytest -q tests
+
+      - name: Build feed
+        working-directory: backend
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m ainews.pipeline --out ../public
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          keep_files: false

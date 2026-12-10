@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>TechCrunch AI</title>
+<item><title>OpenAI releases GPT-6 with native agent mode</title><link>https://techcrunch.com/2026/12/09/openai-gpt-6/?utm_source=rss</link>
+<pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate><description>&lt;p&gt;OpenAI on Wednesday released GPT-6, a model that can plan and execute multi-step tasks across apps. The company says it beats prior models on coding and reasoning benchmarks and will roll out to paid users first.&lt;/p&gt;</description>
+<media:content url="https://example.com/gpt6.jpg" medium="image"/></item>
+<item><title>AI startup Lumen raises $200M Series C for robotics foundation models</title><link>https://techcrunch.com/2026/12/09/lumen-raises/</link>
+<pubDate>Wed, 09 Dec 2026 11:00:00 +0000</pubDate><description>Lumen, which trains foundation models for warehouse robots, raised $200 million led by a major venture firm.</description></item>
+</channel></rss>

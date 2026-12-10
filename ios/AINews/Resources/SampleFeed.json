@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T10:07:00.101762Z",
+  "ranking": "heuristic",
+  "items": [
+    {
+      "id": "b0bcda3c26dca354",
+      "rank": 1,
+      "title": "OpenAI releases GPT-6 with native agent mode",
+      "summary": "OpenAI on Wednesday released GPT-6, a model that can plan and execute multi-step tasks across apps. The company says it beats prior models on coding and reasoning benchmarks and will roll out to paid users first.",
+      "url": "https://techcrunch.com/2026/12/09/openai-gpt-6/?utm_source=rss",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-09T15:00:00Z",
+      "image_url": "https://example.com/gpt6.jpg",
+      "category": "Models & Research",
+      "also_covered_by": [
+        "The Verge AI"
+      ]
+    },
+    {
+      "id": "0f61f839a08441d2",
+      "rank": 2,
+      "title": "AI startup Lumen raises $200M Series C for robotics foundation models",
+      "summary": "Lumen, which trains foundation models for warehouse robots, raised $200 million led by a major venture firm.",
+      "url": "https://techcrunch.com/2026/12/09/lumen-raises/",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-09T11:00:00Z",
+      "image_url": null,
+      "category": "Business & Funding",
+      "also_covered_by": []
+    },
+    {
+      "id": "60dce1f33ce3e196",
+      "rank": 3,
+      "title": "New Nvidia chips promise 3x faster LLM inference",
+      "summary": "Nvidia announced a data center GPU aimed at large language model inference.",
+      "url": "https://arstechnica.com/ai/nvidia-chips",
+      "source": "Ars Technica",
+      "published_at": "2026-12-09T13:00:00Z",
+      "image_url": null,
+      "category": "Hardware & Compute",
+      "also_covered_by": []
+    },
+    {
+      "id": "ce1f6116df9ff7f4",
+      "rank": 4,
+      "title": "EU regulators open inquiry into AI training data practices",
+      "summary": "The European Commission opened an inquiry into how large AI developers collect copyrighted training data under the AI Act.",
+      "url": "https://www.theverge.com/policy/eu-ai-inquiry",
+      "source": "The Verge AI",
+      "published_at": "2026-12-09T09:00:00Z",
+      "image_url": null,
+      "category": "Policy & Safety",
+      "also_covered_by": []
+    }
+  ]
+}
